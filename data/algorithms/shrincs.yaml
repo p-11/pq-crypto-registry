@@ -7,10 +7,10 @@ standardization:
   body: Blockstream Research
   reference: ePrint 2025/2203
 security:
-  assumption: Hash function second-preimage resistance (SHA-256)
+  assumption: Hash function second-preimage resistance and pseudorandomness (SHA-256)
   security_notion: EUF-CMA
   deterministic: false
-  statefulness: stateful
+  statefulness: stateful + stateless fallback
 performance:
   relative:
     keygen: fast

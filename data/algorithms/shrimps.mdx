@@ -13,12 +13,13 @@ in March 2026 and builds on the foundational analysis in
 
 ## Security basis
 
-Security relies solely on the collision resistance and preimage resistance of SHA-256, with no
-reliance on lattice problems or other structured algebraic assumptions. This places SHRIMPS in
-the same trust model as Bitcoin's proof-of-work and address commitments. The scheme targets
-NIST Level 1 (128-bit classical security). The multi-target parameter q_s is set to n_dev
-(the maximum number of device initializations, typically 2^10 = 1024), which determines the
-compact SPHINCS+ instance's security margin.
+Security relies on the same hash function assumptions as SHRINCS and SLH-DSA: second-preimage
+resistance and pseudorandomness of SHA-256, with no reliance on lattice problems or other
+structured algebraic assumptions. This places SHRIMPS in the same conservative hash-based
+family as Bitcoin's proof-of-work and address commitments. The scheme targets NIST Level 1
+(128-bit classical security). The multi-target parameter q_s is set to n_dev (the maximum
+number of device initializations, typically 2^10 = 1024), which determines the compact
+SPHINCS+ instance's security margin.
 
 ## Key characteristics
 

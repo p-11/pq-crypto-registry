@@ -20,6 +20,11 @@ export default function GlossaryPage() {
             <dd className='mt-1 text-sm text-muted-foreground'>
               {entry.definition}
             </dd>
+            {entry.aliases.length > 0 && (
+              <dd className='mt-1 text-xs text-muted-foreground'>
+                Also used as: {entry.aliases.join(', ')}
+              </dd>
+            )}
           </div>
         ))}
       </dl>

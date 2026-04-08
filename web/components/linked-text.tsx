@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 interface GlossaryRef {
   term: string;
   slug: string;
+  aliases?: string[];
 }
 
 interface LinkedTextProps {
@@ -18,8 +19,21 @@ interface LinkedTextProps {
 export function LinkedText({ text, glossary }: LinkedTextProps) {
   if (glossary.length === 0) return <>{text}</>;
 
+  const refs: GlossaryRef[] = [];
+  const seenTerms = new Set<string>();
+
+  for (const entry of glossary) {
+    for (const term of [entry.term, ...(entry.aliases ?? [])]) {
+      if (seenTerms.has(term)) continue;
+      seenTerms.add(term);
+      refs.push({ term, slug: entry.slug });
+    }
+  }
+
+  if (refs.length === 0) return <>{text}</>;
+
   // Sort by term length descending so longer terms match first
-  const sorted = [...glossary].sort((a, b) => b.term.length - a.term.length);
+  const sorted = [...refs].sort((a, b) => b.term.length - a.term.length);
 
   const pattern = new RegExp(
     `(${sorted.map(g => escapeRegex(g.term)).join('|')})`,
@@ -28,7 +42,7 @@ export function LinkedText({ text, glossary }: LinkedTextProps) {
 
   // Key by exact term so terms that differ only by case (e.g. "Module-LWE" vs
   // "MODULE-LWE") do not collide; matching is case-sensitive per glossary spec.
-  const termMap = new Map(glossary.map(g => [g.term, g]));
+  const termMap = new Map(refs.map(g => [g.term, g]));
 
   const parts: ReactNode[] = [];
   let lastIndex = 0;

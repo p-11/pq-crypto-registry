@@ -5,9 +5,9 @@ introduced by Drake, Khovratovich, Kudinov, and Wagner. The foundational framewo
 described in ["Hash-Based Multi-Signatures for Post-Quantum Ethereum"](https://eprint.iacr.org/2025/055)
 (IACR Communications in Cryptology, 2025), with an optimized instantiation in
 ["Technical Note: LeanSig for Post-Quantum Ethereum"](https://eprint.iacr.org/2025/1332).
-leanSig is a variant of XMSS optimized for SNARK-based signature aggregation, using the
-Poseidon hash function over 31-bit prime fields to enable efficient proof generation in
-arithmetic circuits. The implementation originally used Poseidon2 but
+leanSig is a variant of XMSS optimized for SNARK aggregation, using the Poseidon hash function
+over 31-bit prime fields to enable efficient proof generation in arithmetic circuits. The
+implementation originally used Poseidon2 but
 [switched to Poseidon](https://github.com/leanEthereum/leanSig/pull/41) in March 2026.
 
 ## Security basis
@@ -23,7 +23,7 @@ has less cryptanalytic history than SHA-2 or SHA-3.
 
 ## Key characteristics
 
-- **SNARK-aggregatable** — individual validator signatures (each approximately 3 KB) are
+- **SNARK aggregation** — individual validator signatures (each approximately 3 KB) are
   aggregated using a STARK proof, producing a single compact proof that all N signatures
   are valid. This is the critical property enabling post-quantum Ethereum consensus at scale.
 - **Stateful with synchronized signing** — leanSig uses an XMSS-like Merkle tree with a
@@ -31,7 +31,7 @@ has less cryptanalytic history than SHA-2 or SHA-3.
   discipline makes statefulness manageable in this context.
 - **Poseidon-native** — all internal hash operations use Poseidon over small prime fields,
   which is efficiently representable in SNARK circuits but is not a traditional hash function.
-- **Incomparable encodings** — the 2025/1332 instantiation uses a novel encoding technique
+- **Incomparable encoding** — the 2025/1332 instantiation uses a novel encoding technique
   from Khovratovich, Kudinov, and Wagner (Crypto 2025) that improves the tradeoff between
   signature size and verification hashing cost.
 

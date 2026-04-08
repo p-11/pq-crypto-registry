@@ -1,19 +1,41 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
-import type { Algorithm } from './schema';
+import { algorithmSchema, type Algorithm } from './schema';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content', 'algorithms');
 
 /** Maps algorithm id → YAML/MDX filename stem (without extension). */
 const idToFileStem = new Map<string, string>();
 
+function loadAlgorithmFromFile(file: string): Algorithm {
+  const raw = fs.readFileSync(path.join(CONTENT_DIR, file), 'utf-8');
+  const parsed = algorithmSchema.parse(parseYaml(raw));
+  const stem = path.basename(file, '.yaml');
+
+  if (parsed.id !== stem) {
+    throw new Error(
+      `Algorithm id "${parsed.id}" must match filename stem "${stem}"`
+    );
+  }
+
+  return parsed;
+}
+
 export function getAllAlgorithms(): Algorithm[] {
   const files = fs.readdirSync(CONTENT_DIR).filter(f => f.endsWith('.yaml'));
+  const seenIds = new Set<string>();
+
+  idToFileStem.clear();
 
   return files.map(file => {
-    const raw = fs.readFileSync(path.join(CONTENT_DIR, file), 'utf-8');
-    const algo = parseYaml(raw) as Algorithm;
+    const algo = loadAlgorithmFromFile(file);
+
+    if (seenIds.has(algo.id)) {
+      throw new Error(`Duplicate algorithm id "${algo.id}" found in content`);
+    }
+
+    seenIds.add(algo.id);
     idToFileStem.set(algo.id, path.basename(file, '.yaml'));
     return algo;
   });
