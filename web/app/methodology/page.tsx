@@ -108,7 +108,7 @@ const assumptionFamilies = [
     name: 'Hash-based',
     tag: 'hash-based',
     description:
-      'Security relies solely on the properties of cryptographic hash functions (collision resistance, preimage resistance). Considered the most conservative assumption family because no structural algebraic assumption is required beyond hash function security.'
+      'Security relies solely on cryptographic hash function properties such as second-preimage resistance, pseudorandomness, and, in some constructions, preimage or collision resistance. Considered the most conservative assumption family because no structural algebraic assumption is required beyond hash function security.'
   },
   {
     name: 'Code-based',
@@ -133,7 +133,7 @@ const securityProperties = [
   {
     property: 'Security Notion',
     description:
-      'The formal security guarantee the scheme provides. Digital signatures target EUF-CMA (existential unforgeability under chosen message attack). KEMs target IND-CCA2 (indistinguishability under adaptive chosen ciphertext attack).'
+      'The formal security guarantee the scheme provides. Digital signatures typically target EUF-CMA or SUF-CMA. KEMs target IND-CCA2 (indistinguishability under adaptive chosen ciphertext attack).'
   },
   {
     property: 'Deterministic',
@@ -318,10 +318,7 @@ export default function MethodologyPage() {
                 <div key={item.property}>
                   <dt className='text-sm font-medium'>{item.property}</dt>
                   <dd className='mt-0.5 text-sm text-muted-foreground'>
-                    <LinkedText
-                      text={item.description}
-                      glossary={glossary}
-                    />
+                    <LinkedText text={item.description} glossary={glossary} />
                   </dd>
                 </div>
               ))}
@@ -442,9 +439,9 @@ export default function MethodologyPage() {
             </CardHeader>
             <CardContent>
               <p className='text-sm text-muted-foreground'>
-                When available, quantitative benchmarks report wall-clock
-                timing in microseconds for each operation and parameter set.
-                Each benchmark entry includes the hardware platform and source
+                When available, quantitative benchmarks report wall-clock timing
+                in microseconds for each operation and parameter set. Each
+                benchmark entry includes the hardware platform and source
                 implementation to ensure reproducibility. Benchmarks are not
                 available for all algorithms.
               </p>
@@ -531,9 +528,9 @@ export default function MethodologyPage() {
           Capabilities
         </h2>
         <p className='mb-4 text-sm text-muted-foreground'>
-          Capabilities describe functional properties beyond core
-          cryptographic operations. These help identify algorithms suited to
-          specific deployment scenarios.
+          Capabilities describe functional properties beyond core cryptographic
+          operations. These help identify algorithms suited to specific
+          deployment scenarios.
         </p>
         <Card>
           <CardContent className='pt-6'>
@@ -544,10 +541,7 @@ export default function MethodologyPage() {
                     <Badge variant='secondary'>{item.capability}</Badge>
                   </dt>
                   <dd className='mt-1 text-sm text-muted-foreground'>
-                    <LinkedText
-                      text={item.description}
-                      glossary={glossary}
-                    />
+                    <LinkedText text={item.description} glossary={glossary} />
                   </dd>
                 </div>
               ))}
@@ -563,8 +557,8 @@ export default function MethodologyPage() {
         </h2>
         <p className='mb-4 text-sm text-muted-foreground'>
           The registry catalogs known implementations for each algorithm,
-          recording the implementation name, language, source link, and
-          whether the code has undergone a formal security audit.
+          recording the implementation name, language, source link, and whether
+          the code has undergone a formal security audit.
         </p>
         <Card>
           <CardContent className='pt-6'>
@@ -580,9 +574,9 @@ export default function MethodologyPage() {
               <div>
                 <dt className='text-sm font-medium'>Unaudited</dt>
                 <dd className='mt-0.5 text-sm text-muted-foreground'>
-                  No known formal audit. The implementation may still be
-                  high quality, but has not been independently verified.
-                  Exercise additional caution for production use.
+                  No known formal audit. The implementation may still be high
+                  quality, but has not been independently verified. Exercise
+                  additional caution for production use.
                 </dd>
               </div>
             </dl>

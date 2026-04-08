@@ -7,7 +7,7 @@ standardization:
   body: Ethereum Foundation
   reference: ePrint 2025/055 and ePrint 2025/1332
 security:
-  assumption: Hash function second-preimage resistance (Poseidon over 31-bit prime fields)
+  assumption: Hash function second-preimage resistance and pseudorandomness (Poseidon over 31-bit prime fields)
   security_notion: EUF-CMA
   deterministic: false
   statefulness: stateful

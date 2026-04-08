@@ -113,7 +113,7 @@ standardization:
 security:
   assumption: Module-LWE
   security_notion: IND-CCA2
-  deterministic: true
+  deterministic: false
   statefulness: stateless
 
 performance:
@@ -198,7 +198,15 @@ pnpm install            # first time only
 pnpm --filter web validate
 ```
 
-This syncs `data/` into `web/content/` and runs the Zod schema validator against every YAML file. It also checks that every `.yaml` has a corresponding `.mdx`. Fix any errors before opening a PR.
+This syncs `data/` into `web/content/` and runs the Zod schema validator against every YAML file. It also checks that:
+
+- every algorithm has exactly one `.yaml` and one `.mdx`
+- the filename stem matches the YAML `id`
+- benchmark rows reference declared parameter sets
+- glossary entries are structurally valid
+- each MDX file compiles and includes an `## Overview` section
+
+Fix any errors before opening a PR.
 
 ## Schema reference
 
@@ -229,7 +237,9 @@ Freeform-ish labels used for filtering and categorization.
 | `hash-based` | | `kem` |
 | `code-based` | | `digital-signature` |
 | `isogeny-based` | | `stateful` |
-| | | `stateless` |
+| `ntru` | | `stateless` |
+| `qcsd` | | `bitcoin` |
+| | | `ethereum` |
 
 #### `capabilities`
 
@@ -245,6 +255,7 @@ Optional features the algorithm supports.
 | `hybrid-mode` | Can be combined with classical algorithms |
 | `forward-secrecy` | Past sessions stay secure if long-term key is compromised |
 | `key-agreement` | Produces a shared secret between two parties |
+| `snark-aggregation` | Designed for efficient aggregation inside proof systems |
 
 #### `risk` levels
 
@@ -319,10 +330,14 @@ Each entry in `implementations` requires:
 ```yaml
 - term: SLH-DSA
   slug: slh-dsa
+  aliases:
+    - SPHINCS+
   definition: >-
     Stateless Hash-Based Digital Signature Algorithm. A post-quantum
     signature scheme standardised in FIPS 205, formerly known as SPHINCS+.
 ```
+
+`aliases` is optional and lets the site auto-link common wording variants to the same glossary entry.
 
 ## Development
 

@@ -7,7 +7,7 @@ standardization:
   body: NIST
   reference: FIPS 205
 security:
-  assumption: Hash function second-preimage resistance
+  assumption: Hash function second-preimage resistance and pseudorandomness
   security_notion: EUF-CMA
   deterministic: false
   statefulness: stateless

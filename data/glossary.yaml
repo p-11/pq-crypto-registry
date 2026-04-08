@@ -143,6 +143,13 @@
     security notion for digital signatures — an adversary with access to a
     signing oracle cannot produce a valid signature on any new message.
 
+- term: SUF-CMA
+  slug: suf-cma
+  definition: >-
+    Strong Unforgeability under Chosen Message Attack. A stronger signature
+    security notion than EUF-CMA, requiring that an adversary cannot produce
+    any new valid signature, even for a message that was already signed.
+
 - term: IND-CCA2
   slug: ind-cca2
   definition: >-
@@ -157,6 +164,22 @@
     Indistinguishability under Chosen Plaintext Attack. A security notion
     where an adversary who can obtain encryptions of chosen plaintexts
     cannot distinguish ciphertexts. Weaker than IND-CCA2.
+
+- term: second-preimage resistance
+  slug: second-preimage-resistance
+  definition: >-
+    A hash function property requiring that, given a specific input and its
+    hash output, it is computationally infeasible to find a different input
+    with the same hash. This is a core assumption in many hash-based
+    signature security proofs.
+
+- term: pseudorandomness
+  slug: pseudorandomness
+  definition: >-
+    A property requiring that outputs derived from a secret seed are
+    computationally indistinguishable from random. In hash-based signatures,
+    pseudorandomness often protects secret key derivation and one-time key
+    generation.
 
 # ── Primitives & concepts ───────────────────────────────────────────
 
@@ -262,6 +285,9 @@
 
 - term: SNARK aggregation
   slug: snark-aggregation
+  aliases:
+    - SNARK-based aggregation
+    - SNARK-aggregatable
   definition: >-
     A technique for combining multiple cryptographic signatures into a single
     succinct proof that all signatures are valid. In post-quantum Ethereum,
@@ -270,6 +296,8 @@
 
 - term: Incomparable encoding
   slug: incomparable-encoding
+  aliases:
+    - Incomparable encodings
   definition: >-
     A technique used in leanSig and related XMSS variants where the
     Winternitz chain values are encoded such that no valid signature component
@@ -339,7 +367,8 @@
   slug: hash-based
   definition: >-
     Cryptographic schemes whose security relies solely on the properties of
-    hash functions (collision resistance, preimage resistance). Considered
+    hash functions, typically second-preimage resistance, pseudorandomness,
+    and in some constructions preimage or collision resistance. Considered
     conservative because the security assumption is minimal.
 
 - term: code-based

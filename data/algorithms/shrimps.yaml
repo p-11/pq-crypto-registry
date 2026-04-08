@@ -5,12 +5,12 @@ assumption: hash-based
 standardization:
   status: research
   body: Blockstream Research
-  reference: ePrint 2025/2203
+  reference: Delving Bitcoin post (Mar 2026)
 security:
-  assumption: Hash function second-preimage resistance (SHA-256)
+  assumption: Hash function second-preimage resistance and pseudorandomness (SHA-256)
   security_notion: EUF-CMA
   deterministic: false
-  statefulness: stateful
+  statefulness: stateful + stateless fallback
 performance:
   relative:
     keygen: fast
@@ -47,8 +47,8 @@ implementations:
     href: https://github.com/BlockstreamResearch/SPHINCS-Parameters
     audited: false
 references:
-  - https://eprint.iacr.org/2025/2203
   - https://delvingbitcoin.org/t/shrimps-2-5-kb-post-quantum-signatures-across-multiple-stateful-devices/2355
+  - https://eprint.iacr.org/2025/2203
 tags:
   - hash-based
   - digital-signature
