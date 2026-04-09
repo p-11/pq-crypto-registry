@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { RiskBadge } from '@/components/risk-badge';
+import { SpookBadge } from '@/components/spook-badge';
 import { ArrowRight, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { getSizeColumns } from '@/lib/display';
@@ -236,7 +237,7 @@ export function AlgorithmList({
                       </table>
                     </div>
 
-                    {/* Row 5: Risk */}
+                    {/* Row 5: Risk + Spook */}
                     <div className='mt-3 flex flex-wrap items-center gap-1.5'>
                       <span className='text-xs text-muted-foreground mr-1'>
                         Risk
@@ -253,6 +254,9 @@ export function AlgorithmList({
                         level={algo.risk.side_channel}
                         label='Side-channel'
                       />
+                      {algo.spook && (
+                        <SpookBadge level={algo.spook.level} />
+                      )}
                     </div>
                   </CardContent>
                 </Card>

@@ -38,6 +38,12 @@ parameter_sets:
   - name: shrimps-fallback
     nist_level: 1
     sizes: { pk_bytes: 16, sk_bytes: 32, sig_bytes: 7856 }
+spook:
+  level: clean
+  note: >-
+    Independent research from Blockstream. Hash-based (SHA-256) with
+    well-understood security assumptions. Outside the NIST PQC process
+    entirely.
 capabilities:
   - hardware-friendly
   - hybrid-mode

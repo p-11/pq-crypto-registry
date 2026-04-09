@@ -30,6 +30,15 @@ parameter_sets:
   - name: ML-KEM-1024
     nist_level: 5
     sizes: { pk_bytes: 1568, sk_bytes: 3168, ct_bytes: 1568, ss_bytes: 32 }
+spook:
+  level: cooked
+  note: >-
+    DJB alleges NIST's security calculations for Kyber-512 are "glaringly
+    wrong" — multiplying cost factors that should be added, inflating the
+    assessed security level. Ravi et al. (2024) demonstrated practical
+    kleptographic backdoors in Kyber's key generation. FOIA lawsuits
+    revealed undisclosed NSA feedback. NSA's CNSA 2.0 mandates this
+    scheme while pushing to eliminate hybrid (ECC fallback) modes.
 capabilities:
   - key-agreement
   - forward-secrecy

@@ -30,6 +30,15 @@ parameter_sets:
   - name: ML-DSA-87
     nist_level: 5
     sizes: { pk_bytes: 2592, sk_bytes: 4896, sig_bytes: 4627 }
+spook:
+  level: cooked
+  note: >-
+    DJB's FOIA lawsuits revealed undisclosed NSA feedback to NIST during
+    the PQC evaluation. Academic research (Ravi et al., 2024) demonstrated
+    that kleptographic backdoors can be practically inserted into
+    lattice-based key generation. NSA's CNSA 2.0 mandates this algorithm
+    while simultaneously pushing to eliminate hybrid (ECC fallback) modes —
+    removing the safety net if lattice assumptions break.
 capabilities:
   - batch-verification
   - hedged-signing

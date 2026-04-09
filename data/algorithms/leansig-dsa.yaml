@@ -35,6 +35,12 @@ parameter_sets:
   - name: leansig
     nist_level: 1
     sizes: { pk_bytes: 50, sk_bytes: 32, sig_bytes: 3072 }
+spook:
+  level: clean
+  note: >-
+    Ethereum Foundation research. Hash-based (Poseidon) with
+    well-understood security assumptions. Outside the NIST PQC process
+    entirely.
 capabilities:
   - aggregation
   - snark-aggregation

@@ -34,6 +34,12 @@ parameter_sets:
   - name: XMSS-SHA2_20_256
     nist_level: 1
     sizes: { pk_bytes: 68, sk_bytes: 136, sig_bytes: 2820 }
+spook:
+  level: clean
+  note: >-
+    IETF standard (RFC 8391), not part of the NIST PQC competition
+    process that attracts suspicion. Hash-based with well-understood
+    security assumptions. No intelligence agency involvement alleged.
 capabilities:
   - forward-secrecy
   - hardware-friendly

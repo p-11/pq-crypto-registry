@@ -47,6 +47,8 @@ const ALLOWED_CAPABILITIES = [
   'snark-aggregation'
 ];
 
+const ALLOWED_SPOOK_LEVELS = ['clean', 'sus', 'cooked'];
+
 // ── Schema ──────────────────────────────────────────────────────────
 
 const riskLevel = z.enum(['low', 'medium', 'high']);
@@ -54,6 +56,7 @@ const qualitative = z.enum(['fast', 'medium', 'slow']);
 const assumptionEnum = z.enum(ALLOWED_ASSUMPTIONS);
 const tag = z.enum(ALLOWED_TAGS);
 const capability = z.enum(ALLOWED_CAPABILITIES);
+const spookLevel = z.enum(ALLOWED_SPOOK_LEVELS);
 
 const implementationSchema = z.object({
   name: z.string(),
@@ -137,7 +140,13 @@ const baseFields = {
   implementations: z.array(implementationSchema).default([]),
   tags: z.array(tag).min(1),
   capabilities: z.array(capability).default([]),
-  references: z.array(referenceSchema).optional()
+  references: z.array(referenceSchema).optional(),
+  spook: z
+    .object({
+      level: spookLevel,
+      note: z.string().optional()
+    })
+    .optional()
 };
 
 const algorithmSchema = z.discriminatedUnion('primitive', [

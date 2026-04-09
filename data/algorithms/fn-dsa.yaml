@@ -29,6 +29,14 @@ parameter_sets:
   - name: FN-DSA-1024
     nist_level: 5
     sizes: { pk_bytes: 1793, sk_bytes: 2305, sig_bytes: 1280 }
+spook:
+  level: cooked
+  note: >-
+    Same NIST process opacity concerns as ML-DSA — undisclosed NSA
+    feedback during evaluation, broken transparency promises post-Dual-EC.
+    Lattice-based (NTRU) so subject to the same structural monoculture
+    risk. NSA's CNSA 2.0 mandates lattice schemes while pushing against
+    hybrid fallbacks.
 capabilities:
   - hardware-friendly
   - hybrid-mode

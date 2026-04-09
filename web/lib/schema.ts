@@ -43,6 +43,12 @@ export const ALLOWED_CAPABILITIES = [
   'snark-aggregation'
 ] as const;
 
+export const ALLOWED_SPOOK_LEVELS = [
+  'clean',
+  'sus',
+  'cooked'
+] as const;
+
 // ── Shared enums ────────────────────────────────────────────────────
 
 const riskLevel = z.enum(['low', 'medium', 'high']);
@@ -50,6 +56,7 @@ const qualitative = z.enum(['fast', 'medium', 'slow']);
 const assumption = z.enum(ALLOWED_ASSUMPTIONS);
 const tag = z.enum(ALLOWED_TAGS);
 const capability = z.enum(ALLOWED_CAPABILITIES);
+const spookLevel = z.enum(ALLOWED_SPOOK_LEVELS);
 
 // ── Implementations ─────────────────────────────────────────────────
 
@@ -148,7 +155,13 @@ const baseFields = {
   implementations: z.array(implementationSchema).default([]),
   tags: z.array(tag).min(1),
   capabilities: z.array(capability).default([]),
-  references: z.array(referenceSchema).optional()
+  references: z.array(referenceSchema).optional(),
+  spook: z
+    .object({
+      level: spookLevel,
+      note: z.string().optional()
+    })
+    .optional()
 };
 
 const signatureSchema = z.object({
