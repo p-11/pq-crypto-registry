@@ -14,6 +14,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { RiskBadge } from '@/components/risk-badge';
+import { SpookBadge } from '@/components/spook-badge';
 import { LinkedText } from '@/components/linked-text';
 import { ExternalLink } from 'lucide-react';
 
@@ -294,6 +295,27 @@ export default async function AlgorithmPage({ params }: Props) {
           </div>
         </CardContent>
       </Card>
+
+      {/* ── Spook Assessment ──────────────────────────────────────── */}
+      {algo.spook && (
+        <Card className='mb-6'>
+          <CardHeader>
+            <CardTitle className='text-base'>
+              Backdoor Assessment
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className='flex items-center gap-3 mb-3'>
+              <SpookBadge level={algo.spook.level} />
+            </div>
+            {algo.spook.note && (
+              <p className='text-sm text-muted-foreground leading-relaxed'>
+                {algo.spook.note}
+              </p>
+            )}
+          </CardContent>
+        </Card>
+      )}
 
       {/* ── Capabilities ───────────────────────────────────────────── */}
       {algo.capabilities.length > 0 && (

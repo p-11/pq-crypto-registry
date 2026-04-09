@@ -47,6 +47,14 @@ parameter_sets:
   - name: HQC-256
     nist_level: 5
     sizes: { pk_bytes: 7237, sk_bytes: 7333, ct_bytes: 14421, ss_bytes: 32 }
+spook:
+  level: sus
+  note: >-
+    Subject to the same NIST process opacity concerns (undisclosed NSA
+    feedback, DJB FOIA lawsuits) but code-based assumptions are distinct
+    from the lattice monoculture that attracts the most suspicion.
+    Selected in the 4th round specifically to diversify away from lattice
+    dependence.
 capabilities:
   - key-agreement
   - hybrid-mode

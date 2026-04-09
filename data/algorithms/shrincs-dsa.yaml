@@ -41,6 +41,12 @@ parameter_sets:
   - name: shrincs-l-stateless
     nist_level: 1
     sizes: { pk_bytes: 32, sk_bytes: 96, sig_bytes: 4396 }
+spook:
+  level: clean
+  note: >-
+    Independent research from Blockstream. Hash-based (SHA-256) with
+    well-understood security assumptions. Outside the NIST PQC process
+    entirely.
 capabilities:
   - hardware-friendly
   - hybrid-mode

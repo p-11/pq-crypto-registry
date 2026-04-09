@@ -57,6 +57,14 @@ parameter_sets:
   - name: SLH-DSA-SHAKE-256f
     nist_level: 5
     sizes: { pk_bytes: 64, sk_bytes: 128, sig_bytes: 49856 }
+spook:
+  level: clean
+  note: >-
+    Widely considered the most conservative choice. Security relies
+    solely on hash function preimage/collision resistance — among the
+    best-understood primitives in cryptography. NIST standardized it
+    specifically as a hedge in case lattice cryptography has undiscovered
+    weaknesses. No backdoor concerns raised by any researcher.
 capabilities:
   - hedged-signing
   - hardware-friendly
