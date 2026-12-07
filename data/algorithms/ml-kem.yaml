@@ -48,6 +48,10 @@ implementations:
     language: C
     href: https://github.com/pq-crystals/kyber
     audited: false
+  - name: Q-Crypto
+    language: Rust
+    href: https://github.com/Quantova/Q-Crypto
+    audited: false
 references:
   - https://csrc.nist.gov/pubs/fips/203/final
   - https://pq-crystals.org/kyber/
