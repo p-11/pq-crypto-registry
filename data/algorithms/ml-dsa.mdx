@@ -32,6 +32,9 @@ threatens the selected parameters.
 Correct constant-time implementation of the rejection sampling loop is critical.
 Implementations that leak timing information about the number of signing attempts can
 compromise the secret key. The secret key in FIPS 204 includes the public key, adding
-32 bytes beyond what the pre-standard Dilithium specification used. Batch verification
-is possible and yields meaningful speedups when verifying many signatures under the
-same or different public keys.
+32 bytes beyond what the pre-standard Dilithium specification used. [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) specifies
+verification of individual ML-DSA signatures. Experimental work on pre-standard
+CRYSTALS-Dilithium has explored batching verification operations
+([Türe and Cenk, ePrint 2024/1397](https://eprint.iacr.org/2024/1397));
+any speedup is specific to the implementation and workload and is not a
+performance guarantee for FIPS 204 implementations.
