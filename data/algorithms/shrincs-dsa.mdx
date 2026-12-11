@@ -31,9 +31,10 @@ in practice.
 - **Graceful stateless fallback** — if signing state is lost (e.g., seed restored to a new
   device), the scheme degrades to stateless SPHINCS+ signatures (3-8 KB) rather than failing
   catastrophically, unlike pure stateful schemes such as XMSS.
-- **Static seed backup** — the entire key material can be recovered from a 32-byte master
-  seed alone, without needing to back up state. This aligns with existing Bitcoin wallet
-  backup workflows (BIP-39 mnemonics).
+- **Static seed backup** — the entire key material can be recovered from a 48-byte master
+  seed alone, without needing to back up state, so the backup is static. At 384 bits, the
+  seed exceeds BIP-39's 256-bit maximum and cannot be encoded directly as a standard 12- or
+  24-word mnemonic.
 - **SHA-256 native** — all internal hash operations use SHA-256, aligning with Bitcoin's
   existing hash function dependency and simplifying implementation.
 - **Deployed on Liquid** — SHRINCS verification has been deployed on Liquid mainnet via
