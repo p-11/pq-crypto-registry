@@ -25,14 +25,15 @@ parameter_sets:
   # pk = 4 (OID) + n (root) + n (SEED) = 68 bytes.
   # sig = 4 (index) + n + (len + h) * n  (XMSS single-tree, 4-byte index).
   # sk (compact, pseudorandom keygen) = 4 (OID) + 4 (idx) + 4*n = 136 bytes.
+  # nist_level 5: n=32 gives 256-bit classical / 128-bit quantum security (RFC 8391 §5); FIPS 205 puts the comparable n=32 SLH-DSA sets in category 5.
   - name: XMSS-SHA2_10_256
-    nist_level: 1
+    nist_level: 5
     sizes: { pk_bytes: 68, sk_bytes: 136, sig_bytes: 2500 }
   - name: XMSS-SHA2_16_256
-    nist_level: 1
+    nist_level: 5
     sizes: { pk_bytes: 68, sk_bytes: 136, sig_bytes: 2692 }
   - name: XMSS-SHA2_20_256
-    nist_level: 1
+    nist_level: 5
     sizes: { pk_bytes: 68, sk_bytes: 136, sig_bytes: 2820 }
 capabilities:
   - forward-secrecy
