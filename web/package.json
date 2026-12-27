@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "validate": "node scripts/sync-content.mjs && node scripts/validate-content.mjs",
-    "lint": "next lint",
+    "lint": "pnpm run l:c",
     "l:c": "eslint \"./**/*.ts\" \"./**/*.tsx\" \"./**/*.mjs\"",
     "l:f": "eslint \"./**/*.ts\" \"./**/*.tsx\" \"./**/*.mjs\" --fix",
     "p:c": "prettier --config .prettierrc \"./**/*.+(js|json|ts|tsx|mjs)\" --check --ignore-unknown",
