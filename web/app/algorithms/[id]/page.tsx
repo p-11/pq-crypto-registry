@@ -338,7 +338,42 @@ export default async function AlgorithmPage({ params }: Props) {
                       key={impl.name}
                       className='border-b border-border/50 last:border-0'
                     >
-                      <td className='py-2 pr-6 font-medium'>{impl.name}</td>
+                      <td className='py-2 pr-6 font-medium'>
+                        {impl.name}
+                        {impl.verification_evidence && (
+                          <div className='mt-2 space-y-1 text-xs font-normal text-muted-foreground'>
+                            <p className='font-medium'>
+                              Published verification evidence
+                            </p>
+                            <ul className='space-y-2'>
+                              {impl.verification_evidence.map(
+                                (evidence, index) => (
+                                  <li key={index}>
+                                    <p className='font-medium'>
+                                      {evidence.property}
+                                    </p>
+                                    <p>Scope: {evidence.scope}</p>
+                                    <p>
+                                      Revision:{' '}
+                                      <code className='break-all'>
+                                        {evidence.revision}
+                                      </code>
+                                    </p>
+                                    <a
+                                      href={evidence.source}
+                                      target='_blank'
+                                      rel='noopener noreferrer'
+                                      className='underline underline-offset-2 hover:text-foreground'
+                                    >
+                                      Evidence for {evidence.property}
+                                    </a>
+                                  </li>
+                                )
+                              )}
+                            </ul>
+                          </div>
+                        )}
+                      </td>
                       <td className='py-2 pr-6 text-muted-foreground'>
                         {impl.language}
                       </td>

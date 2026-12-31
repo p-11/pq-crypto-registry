@@ -311,6 +311,14 @@ Each entry in `implementations` requires:
 | `language` | string | Primary language (e.g. `C`, `Rust`, `Go`) |
 | `href` | string | HTTPS URL to the project |
 | `audited` | boolean | Whether the implementation has been independently audited |
+| `verification_evidence` | optional non-empty list of objects | Published scoped formal verification evidence |
+
+Each `verification_evidence` object requires `property` (what is established),
+`scope` (the covered component or backend), `revision` (the full 40-character
+Git commit SHA), and `source` (an HTTPS link to the published evidence).
+Record only what the source establishes for that scope and revision. This field
+is independent of `audited`; omission means evidence is not documented in the
+registry, not that no verification exists. Existing entries need no changes.
 
 ## Glossary
 

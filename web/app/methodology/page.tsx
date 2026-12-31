@@ -580,9 +580,21 @@ export default function MethodologyPage() {
               <div>
                 <dt className='text-sm font-medium'>Unaudited</dt>
                 <dd className='mt-0.5 text-sm text-muted-foreground'>
-                  No known formal audit. The implementation may still be
-                  high quality, but has not been independently verified.
-                  Exercise additional caution for production use.
+                  The registry does not record an independent security audit for
+                  this implementation. Exercise additional caution for
+                  production use.
+                </dd>
+              </div>
+              <div>
+                <dt className='text-sm font-medium'>
+                  Published verification evidence
+                </dt>
+                <dd className='mt-0.5 text-sm text-muted-foreground'>
+                  Formal verification claims are reported as described by the
+                  linked source for a specific property, scope, and revision.
+                  This is separate from an audit and does not certify the whole
+                  implementation. If no evidence is listed, the registry has not
+                  documented any; this does not establish that none exists.
                 </dd>
               </div>
             </dl>

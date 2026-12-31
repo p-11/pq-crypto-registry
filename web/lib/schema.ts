@@ -53,6 +53,16 @@ const capability = z.enum(ALLOWED_CAPABILITIES);
 
 // ── Implementations ─────────────────────────────────────────────────
 
+const verificationEvidenceSchema = z.strictObject({
+  property: z.string().trim().min(1),
+  scope: z.string().trim().min(1),
+  revision: z.string().regex(/^[0-9a-f]{40}$/i, 'use a full Git commit SHA'),
+  source: z
+    .string()
+    .url()
+    .refine(u => u.startsWith('https:'), 'verification source must use https')
+});
+
 const implementationSchema = z.object({
   name: z.string(),
   language: z.string(),
@@ -60,7 +70,8 @@ const implementationSchema = z.object({
     .string()
     .url()
     .refine(u => u.startsWith('https:'), 'implementation link must use https'),
-  audited: z.boolean()
+  audited: z.boolean(),
+  verification_evidence: z.array(verificationEvidenceSchema).min(1).optional()
 });
 
 // ── Standardization (optional) ──────────────────────────────────────
